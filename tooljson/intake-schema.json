@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "intake-schema",
+  "title": "最初の状態確認（標準5段階・自己判断）",
+  "deepScoreThreshold": 8,
+  "questions": [
+    {
+      "id": "purpose",
+      "label": "今回の課題の目的は、今の自分の判断ではどれに近いですか？",
+      "help": "正解はありません。現時点の自己判断で選んでください。後から更新できます。",
+      "options": [
+        { "value": "1", "label": "状況を知る", "score": 0 },
+        { "value": "2", "label": "概要を整理する", "score": 1 },
+        { "value": "3", "label": "判断材料を集める", "score": 2 },
+        { "value": "4", "label": "選択を決める", "score": 3 },
+        { "value": "5", "label": "具体的に対応する", "score": 4 }
+      ]
+    },
+    {
+      "id": "impact",
+      "label": "判断を誤った場合の影響は、今の自分の判断ではどの段階ですか？",
+      "help": "安全・費用・信頼・時間など、自分が気にしている影響で選んでください。",
+      "options": [
+        { "value": "1", "label": "ほとんどない", "score": 0 },
+        { "value": "2", "label": "小さい", "score": 1 },
+        { "value": "3", "label": "一定の影響", "score": 2 },
+        { "value": "4", "label": "大きい", "score": 3 },
+        { "value": "5", "label": "重大", "score": 4 }
+      ]
+    },
+    {
+      "id": "urgency",
+      "label": "判断が必要な時期は、今の自分の判断ではどの段階ですか？",
+      "help": "外部の期限ではなく、自分が判断を急ぐ度合いで選んでください。",
+      "options": [
+        { "value": "1", "label": "急がない", "score": 0 },
+        { "value": "2", "label": "余裕がある", "score": 1 },
+        { "value": "3", "label": "近日中", "score": 2 },
+        { "value": "4", "label": "早めに必要", "score": 3 },
+        { "value": "5", "label": "すぐに必要", "score": 4 }
+      ]
+    },
+    {
+      "id": "certainty",
+      "label": "現時点の情報の確かさは、今の自分の判断ではどの段階ですか？",
+      "help": "未確認が多いほど段階を上げてください。確かさが低いほど台帳は深掘り側へ寄ります。",
+      "options": [
+        { "value": "1", "label": "根拠が十分", "score": 0 },
+        { "value": "2", "label": "ほぼ確認済み", "score": 1 },
+        { "value": "3", "label": "一部確認", "score": 2 },
+        { "value": "4", "label": "未確認が多い", "score": 3 },
+        { "value": "5", "label": "食い違いが多い", "score": 4 }
+      ]
+    },
+    {
+      "id": "complexity",
+      "label": "関係する条件や関係者は、今の自分の判断ではどの段階ですか？",
+      "help": "対象・例外・因果が増えるほど段階を上げてください。対象が広がると質問も増えます。",
+      "options": [
+        { "value": "1", "label": "ごく限定的", "score": 0 },
+        { "value": "2", "label": "限定的", "score": 1 },
+        { "value": "3", "label": "複数ある", "score": 2 },
+        { "value": "4", "label": "多い", "score": 3 },
+        { "value": "5", "label": "因果や例外も多い", "score": 4 }
+      ]
+    }
+  ],
+  "subjectTypes": [
+    {
+      "id": "general",
+      "label": "一般・未分類",
+      "description": "まず状況を記録するときの標準セットです。",
+      "packs": ["core"]
+    },
+    {
+      "id": "person-org",
+      "label": "人・組織",
+      "description": "誰が・どの場面で関わるかを確認します。",
+      "packs": ["core", "scene"],
+      "promptQuestions": ["関係者に特有の制約はありますか", "意思決定者は誰ですか"]
+    },
+    {
+      "id": "metric",
+      "label": "数値・指標",
+      "description": "定義・単位・測定条件と比較可能性を確認します。",
+      "packs": ["core", "metric"],
+      "promptQuestions": ["指標の定義と単位は確認しましたか", "測定期間と対象範囲は揃っていますか"]
+    },
+    {
+      "id": "causal",
+      "label": "因果・効果",
+      "description": "期待効果と確認済み結果、因果の未確認部分を分けます。",
+      "packs": ["core", "scene", "causal"],
+      "promptQuestions": ["原因と結果を区別できていますか", "他の原因の可能性は検討しましたか"]
+    },
+    {
+      "id": "rule",
+      "label": "制度・規則",
+      "description": "適用条件と除外条件を重点的に確認します。",
+      "packs": ["core", "conditions"],
+      "promptQuestions": ["適用される範囲と除外条件は何ですか", "所管または根拠となる規則は何ですか"]
+    }
+  ]
+}
