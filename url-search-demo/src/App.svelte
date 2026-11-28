@@ -1,10 +1,7 @@
-<script>
+<script lang="ts">
   import bundledCatalog from '../../tooljson/t01.json';
-
-  /**
-   * @typedef {{ source_id: string, name: string, stage?: string, tier?: string, url?: string | null, verify_by?: string }} Source
-   * @typedef {{ schema_version?: string, sources: Source[] }} Catalog
-   */
+  import Evaluator from './Evaluator.svelte';
+  import type { Catalog, Source } from './types';
 
   const stages = [
     { value: 'all', label: 'すべての区分' },
@@ -13,51 +10,53 @@
     { value: 'C', label: 'C: 事業者エビデンス' },
     { value: 'X', label: 'X: 補助・媒介' }
   ];
-  const tiers = ['all', 'S1', 'S2', 'S3', 'S4', 'S5'];
+  const tiers = ['all', 'S1', 'S2', 'S3', 'S4', 'S5'] as const;
 
-  /** @type {Catalog} */
-  let catalog = bundledCatalog;
+  let catalog: Catalog = bundledCatalog as Catalog;
   let query = '';
   let stage = 'all';
   let tier = 'all';
   let urlsOnly = false;
   let loadMessage = '';
+  let page = location.hash === '#evaluation' ? 'evaluation' : 'search';
 
-  /** @param {Source} source */
-  function searchText(source) {
+  function changePage(next: string): void {
+    page = next;
+    location.hash = next === 'evaluation' ? 'evaluation' : '';
+  }
+
+  function searchText(source: Source): string {
     return [source.source_id, source.name, source.stage, source.tier, source.url ?? '', source.verify_by]
       .join(' ')
       .toLocaleLowerCase('ja-JP');
   }
 
-  function resetFilters() {
+  function resetFilters(): void {
     query = '';
     stage = 'all';
     tier = 'all';
     urlsOnly = false;
   }
 
-  function restoreBundled() {
-    catalog = bundledCatalog;
+  function restoreBundled(): void {
+    catalog = bundledCatalog as Catalog;
     loadMessage = '同梱の t01.json に戻しました。';
     resetFilters();
   }
 
-  /** @param {Event} event */
-  async function loadLocalCatalog(event) {
-    const input = /** @type {HTMLInputElement} */ (event.currentTarget);
+  async function loadLocalCatalog(event: Event): Promise<void> {
+    const input = event.currentTarget as HTMLInputElement;
     const file = input.files?.[0];
     if (!file) return;
 
     try {
-      /** @type {unknown} */
-      const parsed = JSON.parse(await file.text());
-      const candidate = /** @type {Catalog} */ (parsed);
+      const parsed: unknown = JSON.parse(await file.text());
+      const candidate = parsed as Catalog;
       if (!Array.isArray(candidate.sources)) {
         throw new Error('sources 配列が見つかりません。');
       }
-      const valid = candidate.sources.every((source) =>
-        source && typeof source.source_id === 'string' && typeof source.name === 'string'
+      const valid = candidate.sources.every(
+        (source) => source && typeof source.source_id === 'string' && typeof source.name === 'string'
       );
       if (!valid) throw new Error('各 source に source_id と name が必要です。');
 
@@ -89,6 +88,11 @@
 </svelte:head>
 
 <main>
+  <nav class="top-nav" aria-label="機能切替">
+    <button class:active={page === 'search'} type="button" onclick={() => changePage('search')}>情報源 URL 検索</button>
+    <button class:active={page === 'evaluation'} type="button" onclick={() => changePage('evaluation')}>情報の評価台帳</button>
+  </nav>
+  {#if page === 'search'}
   <header class="hero">
     <p class="eyebrow">REFERENCE DEMO · CLIENT-SIDE ONLY</p>
     <h1>情報源 URL 検索</h1>
@@ -177,4 +181,8 @@
   <footer>
     <p>データ出典: リポジトリ内 <code>tooljson/t01.json</code>（このデモへの同梱時点の内容）。検証時は各情報源の利用規約・公開日・原典を確認してください。</p>
   </footer>
+  {:else}
+    <Evaluator />
+    <footer><p>保存先は IndexedDB です。ブラウザデータを削除すると記録も失われる場合があります。評価記録と質問スキーマは JSON で書き出せます。</p></footer>
+  {/if}
 </main>
