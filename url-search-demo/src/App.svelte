@@ -1,7 +1,13 @@
 <script lang="ts">
   import bundledCatalog from '../../tooljson/t01.json';
   import Evaluator from './Evaluator.svelte';
+  import Footer from './components/footer.svelte';
   import type { Catalog, Source } from './types';
+  import {
+    initDB,
+    loadUser,
+    dbReady
+  } from "./store/appStore";
 
   const stages = [
     { value: 'all', label: 'すべての区分' },
@@ -183,6 +189,6 @@
   </footer>
   {:else}
     <Evaluator />
-    <footer><p>保存先は IndexedDB です。ブラウザデータを削除すると記録も失われる場合があります。評価記録と質問スキーマは JSON で書き出せます。</p></footer>
+    <Footer />
   {/if}
 </main>
