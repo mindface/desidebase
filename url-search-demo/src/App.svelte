@@ -27,11 +27,15 @@
   let tier = 'all';
   let urlsOnly = false;
   let loadMessage = '';
-  let page = location.hash === '#evaluation' ? 'evaluation' : 'search';
+  let page = location.hash === '#evaluation'
+    ? 'evaluation'
+    : location.hash === '#judgment'
+      ? 'userevaluation'
+      : 'search';
 
   function changePage(next: string): void {
     page = next;
-    location.hash = next === 'evaluation' ? 'evaluation' : '';
+    location.hash = next === 'evaluation' ? 'evaluation' : next === 'userevaluation' ? 'judgment' : '';
   }
 
   function searchText(source: Source): string {
@@ -100,7 +104,7 @@
   <nav class="top-nav" aria-label="機能切替">
     <button class:active={page === 'search'} type="button" onclick={() => changePage('search')}>情報源 URL 検索</button>
     <button class:active={page === 'evaluation'} type="button" onclick={() => changePage('evaluation')}>情報の評価台帳</button>
-    <button class:active={page === 'userevaluation'} type="button" onclick={() => changePage('userevaluation')}>状況の情報評価</button>
+    <button class:active={page === 'userevaluation'} type="button" aria-current={page === 'userevaluation' ? 'page' : undefined} onclick={() => changePage('userevaluation')}>認知情報の状況把握</button>
   </nav>
   {#if page === 'search'}
   <header class="hero">

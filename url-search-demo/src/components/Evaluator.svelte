@@ -34,7 +34,7 @@
   } from '../ledger-config';
   import IntakeScale from '../IntakeScale.svelte';
   import { defaultIntakeSchema, optionLabel, parseIntakeSchema } from '../intake-schema';
-  import type { EvaluationExport, EvaluationRecord, IntakeSchema, LedgerSectionId, StoredSchema } from './types';
+  import type { EvaluationExport, EvaluationRecord, IntakeSchema, LedgerSectionId, StoredSchema } from '../types';
 
   let schema: IntakeSchema = defaultIntakeSchema;
   let schemaMeta: StoredSchema | null = null;

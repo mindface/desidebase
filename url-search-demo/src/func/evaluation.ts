@@ -11,7 +11,7 @@ import type {
   LedgerSectionId,
   Snapshot,
   Subject
-} from './types';
+} from '../types';
 
 function asRecord(value: unknown): Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
