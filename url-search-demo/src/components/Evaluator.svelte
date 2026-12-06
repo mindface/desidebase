@@ -16,8 +16,8 @@
     pendingImpacts,
     providerHasAnswers,
     visibleSections
-  } from './evaluation';
-  import { downloadJson, evaluationDb, evaluationExport } from './evaluation-db';
+  } from '../func/evaluation';
+  import { downloadJson, evaluationDb, evaluationExport } from '../func/evaluation-db';
   import {
     basicFields,
     changeTypes,
@@ -31,9 +31,9 @@
     ledgerGroups,
     providerFields,
     verificationFields
-  } from './ledger-config';
-  import IntakeScale from './IntakeScale.svelte';
-  import { defaultIntakeSchema, optionLabel, parseIntakeSchema } from './intake-schema';
+  } from '../ledger-config';
+  import IntakeScale from '../IntakeScale.svelte';
+  import { defaultIntakeSchema, optionLabel, parseIntakeSchema } from '../intake-schema';
   import type { EvaluationExport, EvaluationRecord, IntakeSchema, LedgerSectionId, StoredSchema } from './types';
 
   let schema: IntakeSchema = defaultIntakeSchema;

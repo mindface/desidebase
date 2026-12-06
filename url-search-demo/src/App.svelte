@@ -1,6 +1,7 @@
 <script lang="ts">
   import bundledCatalog from '../../tooljson/t01.json';
-  import Evaluator from './Evaluator.svelte';
+  import Evaluator from './components/Evaluator.svelte';
+  import InformationJudgmentSpec from './components/InformationJudgmentSpec.svelte';
   import Footer from './components/footer.svelte';
   import type { Catalog, Source } from './types';
   import {
@@ -8,6 +9,8 @@
     loadUser,
     dbReady
   } from "./store/appStore";
+
+  let activeTab = "home";
 
   const stages = [
     { value: 'all', label: 'すべての区分' },
@@ -97,6 +100,7 @@
   <nav class="top-nav" aria-label="機能切替">
     <button class:active={page === 'search'} type="button" onclick={() => changePage('search')}>情報源 URL 検索</button>
     <button class:active={page === 'evaluation'} type="button" onclick={() => changePage('evaluation')}>情報の評価台帳</button>
+    <button class:active={page === 'userevaluation'} type="button" onclick={() => changePage('userevaluation')}>状況の情報評価</button>
   </nav>
   {#if page === 'search'}
   <header class="hero">
@@ -187,8 +191,11 @@
   <footer>
     <p>データ出典: リポジトリ内 <code>tooljson/t01.json</code>（このデモへの同梱時点の内容）。検証時は各情報源の利用規約・公開日・原典を確認してください。</p>
   </footer>
-  {:else}
+  {:else if page === 'evaluation'}
     <Evaluator />
+    <Footer />
+  {:else}
+    <InformationJudgmentSpec />
     <Footer />
   {/if}
 </main>

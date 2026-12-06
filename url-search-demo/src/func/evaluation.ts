@@ -1,5 +1,5 @@
-import { computeDeepScore, deepScoreThreshold, isIntakeComplete } from './intake-schema';
-import { alwaysVisible, evidenceLevels, ledgerGroups, pendingImpactStatuses, providerFields } from './ledger-config';
+import { computeDeepScore, deepScoreThreshold, isIntakeComplete } from '../intake-schema';
+import { alwaysVisible, evidenceLevels, ledgerGroups, pendingImpactStatuses, providerFields } from '../ledger-config';
 import type {
   ChangeRecord,
   CognitiveRecord,
