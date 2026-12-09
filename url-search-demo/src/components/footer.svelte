@@ -1,1 +1,4 @@
-<footer><p>保存先は IndexedDB です。ブラウザデータを削除すると記録も失われる場合があります。評価記録と質問スキーマは JSON で書き出せます。</p></footer>
+<script lang="ts">
+  let { detail } = $props();
+</script>
+<footer><p>{detail}</p></footer>

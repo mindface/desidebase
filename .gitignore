@@ -3,7 +3,7 @@ url-search-demo/.node_modules
 url-search-demo/dist
 url-search-demo/node_modules/
 
-./t_view
+t_view
 
 .pnpm
 .pnpm-store/

@@ -1,4 +1,3 @@
-import { create } from "zustand";
 
 type EvaluationState = {
   currentRecordId: string | null;
@@ -12,22 +11,22 @@ type EvaluationState = {
   setSaving: (value: boolean) => void;
 };
 
-export const useEvaluationStore =
-  create<EvaluationState>((set) => ({
-    currentRecordId: null,
-    selectedSubjectId: null,
-    isEditing: false,
-    isSaving: false,
+// export const useEvaluationStore =
+//   create<EvaluationState>((set) => ({
+//     currentRecordId: null,
+//     selectedSubjectId: null,
+//     isEditing: false,
+//     isSaving: false,
 
-    setCurrentRecordId: (id) =>
-      set({ currentRecordId: id }),
+//     setCurrentRecordId: (id: string | null) =>
+//       set({ currentRecordId: id }),
 
-    setSelectedSubjectId: (id) =>
-      set({ selectedSubjectId: id }),
+//     setSelectedSubjectId: (id: string) =>
+//       set({ selectedSubjectId: id }),
 
-    setEditing: (value) =>
-      set({ isEditing: value }),
+//     setEditing: (value: boolean) =>
+//       set({ isEditing: value }),
 
-    setSaving: (value) =>
-      set({ isSaving: value }),
-  }));
+//     setSaving: (value: boolean) =>
+//       set({ isSaving: value }),
+//   }));

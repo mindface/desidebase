@@ -43,7 +43,7 @@ export async function initDB(): Promise<void> {
     request.onerror = () => reject(request.error);
   });
 
-  db.onversionchange = () => {
+  db!.onversionchange = () => {
     db?.close();
     db = null;
     dbReady.set(false);

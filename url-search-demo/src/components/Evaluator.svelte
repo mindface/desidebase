@@ -32,7 +32,8 @@
     providerFields,
     verificationFields
   } from '../ledger-config';
-  import IntakeScale from '../IntakeScale.svelte';
+  import Header from './Header.svelte';
+  import IntakeScale from './IntakeScale.svelte';
   import { defaultIntakeSchema, optionLabel, parseIntakeSchema } from '../intake-schema';
   import type { EvaluationExport, EvaluationRecord, IntakeSchema, LedgerSectionId, StoredSchema } from '../types';
 
@@ -220,12 +221,11 @@
   onMount(refresh);
 </script>
 
-<header class="hero compact">
-  <p class="eyebrow">EVALUATION LEDGER · LOCAL ONLY</p>
-  <h1>情報の評価台帳</h1>
-  <p class="lead">事実・根拠・因果・適用条件を分け、選択に利用できる状態かを記録します。</p>
-  <p class="notice">評価記録はあなたの端末・ブラウザの IndexedDB にのみ保存します。サーバー送信や URL へのアクセスは行いません。</p>
-</header>
+<Header
+  title="情報の評価台帳"
+  lead="事実・根拠・因果・適用条件を分け、選択に利用できる状態かを記録します。"
+  notice="評価記録はあなたの端末・ブラウザの IndexedDB にのみ保存します。サーバー送信や URL へのアクセスは行いません。"
+/>
 
 <div class="evaluation-layout">
   <aside class="saved">
