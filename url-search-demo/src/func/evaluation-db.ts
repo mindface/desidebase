@@ -1,9 +1,17 @@
-import type { EvaluationExport, EvaluationRecord, IntakeSchema, StoredSchema } from './types';
+import type {
+  EvaluationExport,
+  EvaluationRecord,
+  InformationJudgmentRecord,
+  InformationJudgmentSnapshot,
+  IntakeSchema,
+  StoredSchema
+} from '../types';
 
 const DATABASE_NAME = 'information-availability-ledger';
-const DATABASE_VERSION = 2;
+const DATABASE_VERSION = 3;
 const EVALUATION_STORE = 'evaluations';
 const SCHEMA_STORE = 'schemas';
+const JUDGMENT_STORE = 'information-judgments';
 
 function openDatabase(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -15,6 +23,9 @@ function openDatabase(): Promise<IDBDatabase> {
       }
       if (!database.objectStoreNames.contains(SCHEMA_STORE)) {
         database.createObjectStore(SCHEMA_STORE, { keyPath: 'id' });
+      }
+      if (!database.objectStoreNames.contains(JUDGMENT_STORE)) {
+        database.createObjectStore(JUDGMENT_STORE, { keyPath: 'id' });
       }
     };
     request.onsuccess = () => resolve(request.result);
@@ -51,6 +62,61 @@ export const evaluationDb = {
     return stored;
   },
   clearIntakeSchema: () => run(SCHEMA_STORE, 'readwrite', (store) => store.delete('intake-schema'))
+};
+
+function judgmentSnapshot(record: InformationJudgmentRecord): InformationJudgmentSnapshot {
+  return {
+    recordedAt: record.updatedAt,
+    informationId: record.informationId,
+    title: record.title,
+    information: record.information,
+    source: record.source,
+    detailLevel: record.detailLevel,
+    userSelections: structuredClone(record.userSelections),
+    situation: structuredClone(record.situation),
+    checkedPrompts: structuredClone(record.checkedPrompts),
+    uncheckedItems: record.uncheckedItems,
+    reason: record.reason
+  };
+}
+
+export const informationJudgmentDb = {
+  list: () => run<InformationJudgmentRecord[]>(JUDGMENT_STORE, 'readonly', (store) => store.getAll()),
+  save: async (record: InformationJudgmentRecord): Promise<InformationJudgmentRecord> => {
+    const database = await openDatabase();
+    return new Promise((resolve, reject) => {
+      const transaction = database.transaction(JUDGMENT_STORE, 'readwrite');
+      const store = transaction.objectStore(JUDGMENT_STORE);
+      const request = store.get(record.id);
+      let savedRecord: InformationJudgmentRecord | undefined;
+
+      request.onsuccess = () => {
+        const existing = request.result as InformationJudgmentRecord | undefined;
+        savedRecord = {
+          ...record,
+          history: existing
+            ? [...existing.history, judgmentSnapshot(existing)]
+            : record.history
+        };
+        store.put(savedRecord);
+      };
+      request.onerror = () => transaction.abort();
+      transaction.oncomplete = () => {
+        database.close();
+        if (savedRecord) resolve(savedRecord);
+        else reject(new Error('情報判断記録を保存できませんでした。'));
+      };
+      transaction.onerror = () => {
+        database.close();
+        reject(transaction.error ?? new Error('情報判断記録を保存できませんでした。'));
+      };
+      transaction.onabort = () => {
+        database.close();
+        reject(transaction.error ?? request.error ?? new Error('情報判断記録の保存が中断されました。'));
+      };
+    });
+  },
+  remove: (id: string) => run(JUDGMENT_STORE, 'readwrite', (store) => store.delete(id))
 };
 
 export function downloadJson(filename: string, data: unknown): void {

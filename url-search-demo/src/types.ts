@@ -243,3 +243,40 @@ export interface Catalog {
   schema_version?: string;
   sources: Source[];
 }
+
+export type JudgmentCategoryId = 'P' | 'J' | 'E' | 'T' | 'R';
+
+export type SituationStatus =
+  | 'confirmed'
+  | 'partially_confirmed'
+  | 'inferred'
+  | 'unconfirmed'
+  | 'unknown';
+
+export interface JudgmentSituation {
+  selectedOptions: string[];
+  status: SituationStatus;
+  evidenceSource: string;
+  notes: string;
+}
+
+export interface InformationJudgmentSnapshot {
+  recordedAt: string;
+  informationId: string;
+  title: string;
+  information: string;
+  source: string;
+  detailLevel: number;
+  userSelections: Record<JudgmentCategoryId, string[]>;
+  situation: Record<JudgmentCategoryId, JudgmentSituation>;
+  checkedPrompts: Record<string, boolean>;
+  uncheckedItems: string;
+  reason: string;
+}
+
+export interface InformationJudgmentRecord extends InformationJudgmentSnapshot {
+  id: string;
+  createdAt: string;
+  updatedAt: string;
+  history: InformationJudgmentSnapshot[];
+}
