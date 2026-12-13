@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import BaseUserJudgmentSpec from './BaseUserJudgmentSpec.svelte';
+  import BaseUserJudgmentSpec from './parts/BaseUserJudgmentSpec.svelte';
   import Header from './Header.svelte';
   import { informationJudgmentDb } from '../func/evaluation-db';
   import { normalizePersonalJudgmentStandard } from '../func/personal-judgment-standard';
