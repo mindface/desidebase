@@ -4,14 +4,18 @@ import type {
   InformationJudgmentRecord,
   InformationJudgmentSnapshot,
   IntakeSchema,
+  PersonalJudgmentStandard,
+  StoredPersonalJudgmentStandards,
   StoredSchema
 } from '../types';
+import { normalizePersonalJudgmentStandard } from './personal-judgment-standard';
 
 const DATABASE_NAME = 'information-availability-ledger';
-const DATABASE_VERSION = 3;
+const DATABASE_VERSION = 4;
 const EVALUATION_STORE = 'evaluations';
 const SCHEMA_STORE = 'schemas';
 const JUDGMENT_STORE = 'information-judgments';
+const PERSONAL_STANDARDS_STORE = 'personal-standards';
 
 function openDatabase(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -26,6 +30,9 @@ function openDatabase(): Promise<IDBDatabase> {
       }
       if (!database.objectStoreNames.contains(JUDGMENT_STORE)) {
         database.createObjectStore(JUDGMENT_STORE, { keyPath: 'id' });
+      }
+      if (!database.objectStoreNames.contains(PERSONAL_STANDARDS_STORE)) {
+        database.createObjectStore(PERSONAL_STANDARDS_STORE, { keyPath: 'id' });
       }
     };
     request.onsuccess = () => resolve(request.result);
@@ -71,6 +78,8 @@ function judgmentSnapshot(record: InformationJudgmentRecord): InformationJudgmen
     title: record.title,
     information: record.information,
     source: record.source,
+    informationSources: structuredClone(record.informationSources ?? []),
+    appliedStandards: structuredClone(record.appliedStandards ?? []),
     detailLevel: record.detailLevel,
     userSelections: structuredClone(record.userSelections),
     situation: structuredClone(record.situation),
@@ -95,7 +104,7 @@ export const informationJudgmentDb = {
         savedRecord = {
           ...record,
           history: existing
-            ? [...existing.history, judgmentSnapshot(existing)]
+            ? [...(existing.history ?? []), judgmentSnapshot(existing)]
             : record.history
         };
         store.put(savedRecord);
@@ -116,7 +125,26 @@ export const informationJudgmentDb = {
       };
     });
   },
-  remove: (id: string) => run(JUDGMENT_STORE, 'readwrite', (store) => store.delete(id))
+  remove: (id: string) => run(JUDGMENT_STORE, 'readwrite', (store) => store.delete(id)),
+  getPersonalStandards: async () => {
+    const stored = await run<StoredPersonalJudgmentStandards | undefined>(
+      PERSONAL_STANDARDS_STORE,
+      'readonly',
+      (store) => store.get('personal-judgment-standards')
+    );
+    return stored
+      ? { ...stored, standards: stored.standards.map(normalizePersonalJudgmentStandard) }
+      : undefined;
+  },
+  savePersonalStandards: async (standards: PersonalJudgmentStandard[]) => {
+    const stored: StoredPersonalJudgmentStandards = {
+      id: 'personal-judgment-standards',
+      updatedAt: new Date().toISOString(),
+      standards: standards.map(normalizePersonalJudgmentStandard)
+    };
+    await run(PERSONAL_STANDARDS_STORE, 'readwrite', (store) => store.put(stored));
+    return stored;
+  }
 };
 
 export function downloadJson(filename: string, data: unknown): void {

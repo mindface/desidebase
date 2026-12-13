@@ -1,6 +1,6 @@
 <script lang="ts">
   import bundledCatalog from '../../../tooljson/t01.json';
-  import Header from '../components/Header.svelte';
+  import Header from './Header.svelte';
   import type { Catalog, Source } from '../types';
   import {
     initDB,
