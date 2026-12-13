@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { IntakeQuestion } from './types';
+  import type { IntakeQuestion } from '../types';
 
   let { question, value, onSelect }: { question: IntakeQuestion; value: string; onSelect: (next: string) => void } = $props();
 </script>

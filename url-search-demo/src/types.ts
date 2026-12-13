@@ -258,6 +258,29 @@ export interface JudgmentSituation {
   status: SituationStatus;
   evidenceSource: string;
   notes: string;
+  referenceStandards: PersonalJudgmentStandard[];
+}
+
+export interface PersonalJudgmentStandard {
+  id: string;
+  title: string;
+  criterion: string;
+  userSelections: Record<JudgmentCategoryId, string[]>;
+  updatedAt: string;
+  categoryId?: JudgmentCategoryId;
+  selectedOptionIds?: string[];
+}
+
+export interface JudgmentInformationSource {
+  id: string;
+  url: string;
+  title: string;
+  publisher: string;
+  author: string;
+  publishedAt: string;
+  notes: string;
+  categoryIds: JudgmentCategoryId[];
+  retrievedAt?: string;
 }
 
 export interface InformationJudgmentSnapshot {
@@ -266,6 +289,8 @@ export interface InformationJudgmentSnapshot {
   title: string;
   information: string;
   source: string;
+  informationSources: JudgmentInformationSource[];
+  appliedStandards: PersonalJudgmentStandard[];
   detailLevel: number;
   userSelections: Record<JudgmentCategoryId, string[]>;
   situation: Record<JudgmentCategoryId, JudgmentSituation>;
@@ -279,4 +304,10 @@ export interface InformationJudgmentRecord extends InformationJudgmentSnapshot {
   createdAt: string;
   updatedAt: string;
   history: InformationJudgmentSnapshot[];
+}
+
+export interface StoredPersonalJudgmentStandards {
+  id: 'personal-judgment-standards';
+  updatedAt: string;
+  standards: PersonalJudgmentStandard[];
 }
