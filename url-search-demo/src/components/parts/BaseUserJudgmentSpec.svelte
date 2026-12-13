@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { informationJudgmentDb } from '../func/evaluation-db';
-  import { judgmentCategories } from '../information-judgment-config';
-  import type { JudgmentCategoryId, PersonalJudgmentStandard } from '../types';
+  import { informationJudgmentDb } from '../../func/evaluation-db';
+  import { judgmentCategories } from '../../information-judgment-config';
+  import type { JudgmentCategoryId, PersonalJudgmentStandard } from '../../types';
 
   interface Props {
     onApply: (standard: PersonalJudgmentStandard) => void;
