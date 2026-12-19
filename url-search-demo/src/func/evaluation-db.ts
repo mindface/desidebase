@@ -83,6 +83,7 @@ function judgmentSnapshot(record: InformationJudgmentRecord): InformationJudgmen
     detailLevel: record.detailLevel,
     userSelections: structuredClone(record.userSelections),
     situation: structuredClone(record.situation),
+    publicInformationReview: structuredClone(record.publicInformationReview),
     checkedPrompts: structuredClone(record.checkedPrompts),
     uncheckedItems: record.uncheckedItems,
     reason: record.reason

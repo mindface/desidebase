@@ -15,6 +15,18 @@
     return { P: [], J: [], E: [], T: [], R: [] };
   }
 
+  function copySelections(
+    selections: Record<JudgmentCategoryId, string[]>
+  ): Record<JudgmentCategoryId, string[]> {
+    return {
+      P: [...selections.P],
+      J: [...selections.J],
+      E: [...selections.E],
+      T: [...selections.T],
+      R: [...selections.R]
+    };
+  }
+
   let { onApply, onStandardsChange }: Props = $props();
 
   let standards = $state<PersonalJudgmentStandard[]>([]);
@@ -194,9 +206,7 @@
               type="button"
               onclick={() => onApply({
                 ...standard,
-                userSelections: Object.fromEntries(
-                  categoryIds.map((id) => [id, [...standard.userSelections[id]]])
-                )
+                userSelections: copySelections(standard.userSelections)
               })}
             >情報判断へ適用</button>
             <button class="secondary" type="button" onclick={() => editStandard(standard)}>編集</button>

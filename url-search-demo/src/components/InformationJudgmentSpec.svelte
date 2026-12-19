@@ -4,6 +4,7 @@
   import Header from './Header.svelte';
   import { informationJudgmentDb } from '../func/evaluation-db';
   import { normalizePersonalJudgmentStandard } from '../func/personal-judgment-standard';
+  import { blankPublicInformationReview, normalizePublicInformationReview } from '../func/public-information-review';
   import { detailLevels, judgmentCategories, situationStatuses } from '../information-judgment-config';
   import type {
     InformationJudgmentRecord,
@@ -62,6 +63,7 @@
         T: blankSituation(),
         R: blankSituation()
       },
+      publicInformationReview: blankPublicInformationReview(),
       checkedPrompts: {},
       uncheckedItems: '',
       reason: '',
@@ -76,6 +78,7 @@
       ...structuredClone(record),
       informationSources: record.informationSources ?? [],
       appliedStandards: (record.appliedStandards ?? []).map(normalizePersonalJudgmentStandard),
+      publicInformationReview: normalizePublicInformationReview(record.publicInformationReview),
       userSelections: { ...empty.userSelections, ...record.userSelections },
       situation: Object.fromEntries(categoryIds.map((id) => {
         const savedSituation = record.situation?.[id];
@@ -92,6 +95,7 @@
         ...snapshot,
         informationSources: snapshot.informationSources ?? [],
         appliedStandards: (snapshot.appliedStandards ?? []).map(normalizePersonalJudgmentStandard),
+        publicInformationReview: normalizePublicInformationReview(snapshot.publicInformationReview),
         userSelections: { ...empty.userSelections, ...snapshot.userSelections },
         situation: Object.fromEntries(categoryIds.map((id) => {
           const savedSituation = snapshot.situation?.[id];
@@ -584,10 +588,6 @@
   });
 </script>
 
-<svelte:head>
-  <title>認知情報の状況把握</title>
-</svelte:head>
-
 <Header
   title="情報判断の設計"
   lead="個人の標準的な判断基準を、情報ごとの詳細な選択と状況確認につなげます。"
@@ -625,7 +625,7 @@
       <summary>保存済み情報判断（{records.length} 件）</summary>
       <div class="saved-heading">
         <p>このブラウザ内</p>
-        <button class="secondary" type="button" onclick={createNew}>新規作成</button>
+        <button class="secondary" type="button" onclick={() => createNew()}>新規作成</button>
       </div>
 
       {#if records.length}

@@ -283,6 +283,49 @@ export interface JudgmentInformationSource {
   retrievedAt?: string;
 }
 
+export type PublicReviewStatus =
+  | 'unchecked'
+  | 'confirmed'
+  | 'partially_confirmed'
+  | 'unconfirmed'
+  | 'not_applicable';
+
+export interface PublicReviewCheck {
+  status: PublicReviewStatus;
+  note: string;
+  checkedAt: string;
+}
+
+export interface PublicReviewReference {
+  id: string;
+  url: string;
+  title: string;
+  note: string;
+}
+
+export interface PublicPicoDescription {
+  patient: string;
+  intervention: string;
+  comparison: string;
+  outcome: string;
+}
+
+export interface PublicPicoReview {
+  study: PublicPicoDescription;
+  personal: PublicPicoDescription;
+  applicability: 'unknown' | 'matched' | 'partially_matched' | 'not_matched';
+  note: string;
+}
+
+export interface PublicCategoryReview {
+  selectedProcesses: string[];
+  checks: Record<string, PublicReviewCheck>;
+  references: PublicReviewReference[];
+  pico?: PublicPicoReview;
+}
+
+export type PublicInformationReview = Record<JudgmentCategoryId, PublicCategoryReview>;
+
 export interface InformationJudgmentSnapshot {
   recordedAt: string;
   informationId: string;
@@ -294,6 +337,7 @@ export interface InformationJudgmentSnapshot {
   detailLevel: number;
   userSelections: Record<JudgmentCategoryId, string[]>;
   situation: Record<JudgmentCategoryId, JudgmentSituation>;
+  publicInformationReview: PublicInformationReview;
   checkedPrompts: Record<string, boolean>;
   uncheckedItems: string;
   reason: string;

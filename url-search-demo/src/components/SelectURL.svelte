@@ -85,10 +85,6 @@
 </script>
 
 
-<svelte:head>
-  <title>情報源 URL 検索</title>
-</svelte:head>
-
 <Header
   title="情報源 URL 検索"
   lead="現行のソース台帳を、ブラウザ内だけで絞り込みます。"
